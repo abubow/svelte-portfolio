@@ -1,14 +1,8 @@
 <script>
-	import { marked } from 'marked';
 	import Skills from '../../components/skills.svelte';
-	/** @type {import('./$types').PageData} */
-	export let data;
-	const {
-		name,
-		intro,
-		bio,
-		picture: { url, width, height }
-	} = data.authors[0];
+	/** @type {import('./$types').PageProps} */
+	let { data } = $props();
+	let { name, intro, picture } = $derived(data.author);
 </script>
 
 <svelte:head>
@@ -25,20 +19,21 @@
 
 <h1 class="font-bold text-center mb-20 text-5xl">About Me</h1>
 
-<div class="flex mb-20 items-end">
-	<div class="mr-6">
+<div class="flex flex-col-reverse sm:flex-row gap-6 mb-20 items-center sm:items-end">
+	<div>
 		<h2 class="text-3xl mb-4 font-bold tracking-wider">{name}</h2>
 		<p class="text-xl mb-4">{intro}</p>
 	</div>
 
-	<img
-		{width}
-		{height}
-		class="mask mask-squircle"
-		src={url}
-		alt={name}
-		style="width: 200px; height: 200px;"
-	/>
+	{#if picture?.url}
+		<img
+			width={picture.width}
+			height={picture.height}
+			class="mask mask-squircle size-[200px] shrink-0 object-cover object-top"
+			src={picture.url}
+			alt={name}
+		/>
+	{/if}
 </div>
 
 <!-- Skills section -->
@@ -46,6 +41,7 @@
 	<Skills />
 </div>
 
-<article class="prose prose-lg mb-20">
-	{@html marked(bio)}
+<article class="prose prose-lg max-w-none mb-20">
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- renderMarkdown sanitizes the HTML on the server. -->
+	{@html data.bioHtml}
 </article>

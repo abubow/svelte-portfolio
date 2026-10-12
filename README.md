@@ -1,38 +1,35 @@
-# create-svelte
+# Svelte portfolio
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+This portfolio uses SvelteKit, Tailwind CSS and daisyUI. It reads the published projects, articles and author profile from Hygraph at request time. Local development uses the same public content as the deployed site.
 
-## Creating a project
+## Local development
 
-If you're seeing this, you've probably already done this step. Congrats!
+Use Node.js 22.17 or newer on the 22.x line, or Node.js 24 or newer. The project pins pnpm in `package.json`.
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
-
-# create a new project in my-app
-npm create svelte@latest my-app
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## Developing
+Open the local URL printed by Vite. Internet access is needed for the CMS and images. The contact form uses the public EmailJS configuration in `src/routes/contact/+page.svelte`. Submitting it can send a real email, including during local development.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Verification
 
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+```sh
+pnpm check
+pnpm lint
+pnpm test
+pnpm audit
+pnpm outdated
+pnpm build
+pnpm preview
 ```
 
-## Building
+Use `pnpm format` to apply the project's formatting. The production build uses the automatic SvelteKit adapter. The local preview can serve the build without a deployment provider.
 
-To create a production version of your app:
+## Content
 
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+- `src/lib/graphQl.js` and `src/lib/graphQlQueries.js` contain the public CMS endpoint and queries.
+- `src/lib/server/markdown.js` converts Markdown to sanitized HTML before the content reaches the browser.
+- `src/lib/contact.js` supplies the email address on the contact page and replaces the sample link in older author bios.
+- `/rss.xml` and `/sitemap.xml` use the published site URL from Hygraph.

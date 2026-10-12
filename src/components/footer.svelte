@@ -2,33 +2,33 @@
 	import GithubIcon from './icons/github-icon.svelte';
 	import TwitterIcon from './icons/twitter-icon.svelte';
 	import YouTubeIcon from './icons/youtube-icon.svelte';
-	import { onMount } from 'svelte';
-	
-	let showScrollTop = false;
-	
+	import { resolve } from '$app/paths';
+	import { scrollY } from 'svelte/reactivity/window';
+	import { prefersReducedMotion } from 'svelte/motion';
+
+	let showScrollTop = $derived((scrollY.current ?? 0) > 300);
+
 	function scrollToTop() {
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+		window.scrollTo({ top: 0, behavior: prefersReducedMotion.current ? 'instant' : 'smooth' });
 	}
-	
-	function checkScrollPosition() {
-		showScrollTop = window.scrollY > 300;
-	}
-	
-	onMount(() => {
-		window.addEventListener('scroll', checkScrollPosition);
-		return () => {
-			window.removeEventListener('scroll', checkScrollPosition);
-		};
-	});
 </script>
 
 <!-- Back to top button with animation -->
 <button
-	class="btn btn-circle btn-primary shadow-lg fixed bottom-6 right-6 z-10 {showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} transition-all duration-300"
-	on:click={scrollToTop}
+	class="btn btn-circle btn-primary shadow-lg fixed bottom-6 right-6 z-10 {showScrollTop
+		? 'opacity-100 translate-y-0'
+		: 'opacity-0 translate-y-10'} transition-all duration-300"
+	inert={!showScrollTop}
+	onclick={scrollToTop}
 	aria-label="Scroll to top"
 >
-	<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		class="h-6 w-6"
+		fill="none"
+		viewBox="0 0 24 24"
+		stroke="currentColor"
+	>
 		<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
 	</svg>
 </button>
@@ -40,14 +40,14 @@
 			<!-- Nav links -->
 			<div>
 				<h3 class="text-xl font-bold mb-4">Explore</h3>
-				<div class="grid grid-cols-2 gap-2">
-					<a class="link link-hover animated-underline inline-block py-1" href="/projects">Portfolio</a>
-					<a class="link link-hover animated-underline inline-block py-1" href="/posts">Blog</a>
-					<a class="link link-hover animated-underline inline-block py-1" href="/about">About</a>
-					<a class="link link-hover animated-underline inline-block py-1" href="/contact">Contact</a>
+				<div class="grid grid-cols-2 justify-items-start gap-2">
+					<a class="animated-underline py-1" href={resolve('/projects')}>Portfolio</a>
+					<a class="animated-underline py-1" href={resolve('/posts')}>Blog</a>
+					<a class="animated-underline py-1" href={resolve('/about')}>About</a>
+					<a class="animated-underline py-1" href={resolve('/contact')}>Contact</a>
 				</div>
 			</div>
-			
+
 			<!-- Social and contact -->
 			<div>
 				<h3 class="text-xl font-bold mb-4">Connect</h3>
@@ -71,7 +71,7 @@
 						<TwitterIcon />
 					</a>
 					<a
-						href="http://github.com/abubow/"
+						href="https://github.com/abubow/"
 						target="_blank"
 						rel="noreferrer"
 						class="btn btn-circle btn-ghost hover:text-primary transition-colors"
@@ -82,10 +82,10 @@
 				</div>
 			</div>
 		</div>
-		
+
 		<!-- Divider -->
 		<div class="divider mb-8"></div>
-		
+
 		<!-- Bottom section with copyright -->
 		<div class="text-center opacity-80 text-sm">
 			<p>

@@ -1,22 +1,20 @@
-import { client } from '$lib/graphQl';
-import { postQuery, postsBasicQuery } from '$lib/graphQlQueries';
+import { error } from '@sveltejs/kit';
+import { client } from '#lib/graphQl.js';
+import { postQuery } from '#lib/graphQlQueries.js';
+import { renderMarkdown } from '#lib/server/markdown.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ params }) {
-	const { slug } = params;
-	const variables = { slug };
-	
-	// Fetch the current post
-	const { post } = await client.request(postQuery, variables);
-	
-	// Fetch other posts for related posts section
-	const { posts } = await client.request(postsBasicQuery);
-	
-	// Filter out the current post from other posts
-	const otherPosts = posts.filter(p => p.slug !== slug);
-	
-	return {
-		post,
-		otherPosts
-	};
+	const { post, posts } = await client.request(postQuery, { slug: params.slug });
+	if (!post) error(404, 'Post not found.');
+
+	const { content, ...details } = post;
+	// Prefer matching tags and keep newest-first order for posts with the same score.
+	const matches = (item) => item.tags?.filter((tag) => post.tags?.includes(tag)).length ?? 0;
+	const relatedPosts = posts
+		.filter((item) => item.slug !== post.slug)
+		.sort((a, b) => matches(b) - matches(a))
+		.slice(0, 3);
+
+	return { post: details, contentHtml: renderMarkdown(content), relatedPosts };
 }

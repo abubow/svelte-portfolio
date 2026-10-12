@@ -1,12 +1,9 @@
-import { gql } from 'graphql-request';
-
-export const authorsQuery = gql`
+export const authorsQuery = `
 	query GetAuthors {
-		authors {
+		authors(first: 1) {
 			name
 			intro
 			bio
-			slug
 			picture {
 				url
 				width
@@ -16,23 +13,7 @@ export const authorsQuery = gql`
 	}
 `;
 
-const PROJECT_FRAGMENT = gql`
-	fragment ProjectDetails on Project {
-		name
-		slug
-		description
-		tags
-		demo
-		sourceCode
-		image {
-			url
-			width
-			height
-		}
-	}
-`;
-
-const PROJECT_BASIC_FRAGMENT = gql`
+const PROJECT_BASIC_FRAGMENT = `
 	fragment ProjectBasicDetails on Project {
 		name
 		slug
@@ -46,16 +27,7 @@ const PROJECT_BASIC_FRAGMENT = gql`
 	}
 `;
 
-export const projectsQuery = gql`
-	${PROJECT_FRAGMENT}
-	query GetProjects {
-		projects {
-			...ProjectDetails
-		}
-	}
-`;
-
-export const projectsBasicQuery = gql`
+export const projectsBasicQuery = `
 	${PROJECT_BASIC_FRAGMENT}
 	query GetProjects {
 		projects {
@@ -64,38 +36,21 @@ export const projectsBasicQuery = gql`
 	}
 `;
 
-export const projectQuery = gql`
-	${PROJECT_FRAGMENT}
+export const projectQuery = `
+	${PROJECT_BASIC_FRAGMENT}
 	query GetProject($slug: String!) {
 		project(where: { slug: $slug }) {
-			...ProjectDetails
+			...ProjectBasicDetails
+			description
+			demo
+			sourceCode
 		}
 	}
 `;
 
 // Post Queries
 
-const POST_FRAGMENT = gql`
-	fragment PostDetails on Post {
-		title
-		slug
-		date
-		content
-		tags
-		metaDescription
-		metaTags
-		coverImage {
-			url
-			width
-			height
-		}
-		authors {
-			name
-		}
-	}
-`;
-
-const POST_BASIC_FRAGMENT = gql`
+const POST_BASIC_FRAGMENT = `
 	fragment PostBasicDetails on Post {
 		title
 		slug
@@ -113,29 +68,25 @@ const POST_BASIC_FRAGMENT = gql`
 	}
 `;
 
-export const postsQuery = gql`
-	${POST_FRAGMENT}
-	query GetPosts {
-		posts {
-			...PostDetails
-		}
-	}
-`;
-
-export const postsBasicQuery = gql`
+export const postsBasicQuery = `
 	${POST_BASIC_FRAGMENT}
 	query GetPosts {
-		posts {
+		posts(orderBy: date_DESC) {
 			...PostBasicDetails
 		}
 	}
 `;
 
-export const postQuery = gql`
-	${POST_FRAGMENT}
+export const postQuery = `
+	${POST_BASIC_FRAGMENT}
 	query GetPost($slug: String!) {
 		post(where: { slug: $slug }) {
-			...PostDetails
+			...PostBasicDetails
+			content
+			metaTags
+		}
+		posts(orderBy: date_DESC) {
+			...PostBasicDetails
 		}
 	}
 `;

@@ -1,8 +1,8 @@
 <script>
-	import { onMount, tick } from 'svelte';
-	let theme;
-	let showThemeSelector = false;
+	let theme = $state('');
+	let showThemeSelector = $state(false);
 	let themeSelectorRef;
+	let trigger;
 
 	const featuredThemes = [
 		{ name: 'Light', value: 'light', icon: '☀️' },
@@ -13,7 +13,7 @@
 		{ name: 'Retro', value: 'retro', icon: '📺' }
 	];
 
-	let themes = [
+	const themes = [
 		'Acid',
 		'Aqua',
 		'Autumn',
@@ -45,55 +45,85 @@
 		'Wireframe'
 	];
 
-	function handleThemeChange(newTheme) {
-		theme = newTheme;
-		localStorage.setItem('theme', theme);
-		document.documentElement.setAttribute('data-theme', theme);
-		showThemeSelector = false;
+	function toggleSelector() {
+		theme = document.documentElement.dataset.theme;
+		showThemeSelector = !showThemeSelector;
 	}
 
-	// Close theme selector when clicking outside
-	function handleClickOutside(event) {
-		if (themeSelectorRef && !themeSelectorRef.contains(event.target)) {
+	function closeSelector() {
+		showThemeSelector = false;
+		trigger.focus();
+	}
+
+	function handleThemeChange(newTheme) {
+		// Commit text, backgrounds and borders in the same frame so labels
+		// don't disappear halfway through a switch between light and dark.
+		const root = document.documentElement;
+		root.classList.add('changing-theme');
+		root.dataset.theme = newTheme;
+		requestAnimationFrame(() => {
+			requestAnimationFrame(() => root.classList.remove('changing-theme'));
+		});
+		try {
+			localStorage.setItem('theme', newTheme);
+		} catch {
+			// The theme still works for this page when browser storage is blocked.
+		}
+		closeSelector();
+	}
+
+	function handleOutside(event) {
+		if (showThemeSelector && !themeSelectorRef.contains(event.target)) {
 			showThemeSelector = false;
 		}
 	}
 
-	onMount(async () => {
-		theme = localStorage.getItem('theme') || 'dark';
-		if (theme) {
-			document.documentElement.setAttribute('data-theme', theme);
+	function handleEscape(event) {
+		if (showThemeSelector && event.key === 'Escape') {
+			event.preventDefault();
+			closeSelector();
 		}
-		
-		// Add event listener for outside clicks
-		document.addEventListener('click', handleClickOutside);
-		
-		return () => {
-			document.removeEventListener('click', handleClickOutside);
-		};
-	});
+	}
 </script>
 
+<svelte:document onclick={handleOutside} onfocusin={handleOutside} onkeydown={handleEscape} />
+
 <div class="relative" bind:this={themeSelectorRef}>
-	<button 
+	<button
+		bind:this={trigger}
 		class="btn btn-circle btn-ghost"
-		on:click={() => showThemeSelector = !showThemeSelector}
+		onclick={toggleSelector}
+		aria-expanded={showThemeSelector}
 		aria-label="Change theme"
 	>
-		<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
-			<path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			fill="none"
+			viewBox="0 0 24 24"
+			stroke-width="1.5"
+			stroke="currentColor"
+			class="w-6 h-6"
+		>
+			<path
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42"
+			/>
 		</svg>
 	</button>
-	
+
 	{#if showThemeSelector}
-		<div class="absolute right-0 mt-2 w-64 p-3 rounded-xl shadow-lg bg-base-200 z-50">
+		<div
+			class="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-72 max-w-[calc(100vw-2rem)] max-h-[calc(50dvh+5rem)] overflow-y-auto overscroll-contain lg:bottom-auto lg:top-full lg:left-auto lg:right-0 lg:translate-x-0 lg:mt-2 lg:max-h-[calc(100dvh-6rem)] p-3 rounded-xl shadow-lg bg-base-200"
+		>
 			<div class="mb-3">
 				<h3 class="text-base-content font-medium mb-2">Featured Themes</h3>
 				<div class="grid grid-cols-3 gap-2">
-					{#each featuredThemes as featuredTheme}
-						<button 
-							class="flex flex-col items-center p-2 rounded hover:bg-base-300 transition-colors {theme === featuredTheme.value ? 'border-2 border-primary' : ''}"
-							on:click={() => handleThemeChange(featuredTheme.value)}
+					{#each featuredThemes as featuredTheme (featuredTheme.value)}
+						<button
+							class="cursor-pointer flex flex-col items-center px-1 py-2 rounded hover:bg-base-300 transition-colors aria-pressed:ring-2 aria-pressed:ring-primary"
+							aria-pressed={theme === featuredTheme.value}
+							onclick={() => handleThemeChange(featuredTheme.value)}
 						>
 							<span class="text-xl">{featuredTheme.icon}</span>
 							<span class="text-xs mt-1">{featuredTheme.name}</span>
@@ -101,14 +131,15 @@
 					{/each}
 				</div>
 			</div>
-			
+
 			<div>
 				<h3 class="text-base-content font-medium mb-2">All Themes</h3>
 				<div class="grid grid-cols-2 gap-1 max-h-32 overflow-y-auto pr-1">
-					{#each themes as themeOption}
-						<button 
-							class="text-left px-2 py-1 rounded hover:bg-base-300 transition-colors {theme === themeOption.toLowerCase() ? 'bg-base-300 font-medium' : ''}"
-							on:click={() => handleThemeChange(themeOption.toLowerCase())}
+					{#each themes as themeOption (themeOption)}
+						<button
+							class="cursor-pointer text-left px-2 py-1 rounded hover:bg-base-300 transition-colors aria-pressed:bg-base-300 aria-pressed:font-medium"
+							aria-pressed={theme === themeOption.toLowerCase()}
+							onclick={() => handleThemeChange(themeOption.toLowerCase())}
 						>
 							{themeOption}
 						</button>

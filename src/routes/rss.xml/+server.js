@@ -1,84 +1,36 @@
-import { client } from '$lib/graphQl';
-import { gql } from 'graphql-request';
+import { client } from '#lib/graphQl.js';
+import { siteOrigin } from '#lib/server/links.js';
+import { escapeXml, xmlResponse } from '#lib/server/xml.js';
 
-const sitemap = (posts, projects, pages, siteUrl) => `<?xml version="1.0" encoding="UTF-8" ?>
-<urlset
-  xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:news="https://www.google.com/schemas/sitemap-news/0.9"
-  xmlns:xhtml="https://www.w3.org/1999/xhtml"
-  xmlns:mobile="https://www.google.com/schemas/sitemap-mobile/1.0"
-  xmlns:image="https://www.google.com/schemas/sitemap-image/1.1"
-  xmlns:video="https://www.google.com/schemas/sitemap-video/1.1"
->
-  <url>
-    <loc>${siteUrl}</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  ${pages
-		.map(
-			(page) => `
-  <url>
-    <loc>${siteUrl}/${page}</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  `
-		)
-		.join('')}
-  ${posts
-		.map(
-			(post) => `
-  <url>
-    <loc>${siteUrl}/posts/${post.slug}</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  `
-		)
-		.join('')}
-  ${projects
-		.map(
-			(project) => `
-  <url>
-    <loc>${siteUrl}/projects/${project.slug}</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  `
-		)
-		.join('')}
-</urlset>`;
-
-export const GET = async () => {
-	const query = gql`
-		query Posts {
-			projectMetadatas {
-				name
-				siteUrl
-				description
-			}
-			posts {
-				title
-				slug
-			}
-			projects {
-				name
-				slug
-			}
+export async function GET() {
+	const { projectMetadatas, posts } = await client.request(`
+		query Feed {
+			projectMetadatas(first: 1) { siteUrl description }
+			posts(orderBy: date_DESC) { title slug date metaDescription }
 		}
-	`;
-
-	const { projectMetadatas, posts, projects } = await client.request(query);
-	const { siteUrl } = projectMetadatas[0];
-
-	const pages = [`projects`, `posts`, `about`];
-	const body = sitemap(posts, projects, pages, siteUrl);
-
-	return new Response(body, {
-		headers: {
-			'Cache-Control': 'max-age=0, s-maxage=3600',
-			'Content-Type': 'application/xml'
-		}
+	`);
+	const metadata = projectMetadatas[0];
+	const origin = siteOrigin(metadata);
+	const items = posts.map((post) => {
+		const link = escapeXml(`${origin}/posts/${encodeURIComponent(post.slug)}`);
+		return `<item>
+			<title>${escapeXml(post.title)}</title>
+			<link>${link}</link>
+			<guid>${link}</guid>
+			<description>${escapeXml(post.metaDescription)}</description>
+			${post.date ? `<pubDate>${new Date(post.date).toUTCString()}</pubDate>` : ''}
+		</item>`;
 	});
-};
+
+	return xmlResponse(
+		`<rss version="2.0">
+			<channel>
+				<title>Blog | Abuzar Sherazi</title>
+				<link>${escapeXml(origin)}/posts</link>
+				<description>${escapeXml(metadata?.description || 'Articles by Abuzar Sherazi')}</description>
+				${items.join('\n')}
+			</channel>
+		</rss>`,
+		'application/rss+xml'
+	);
+}
