@@ -28,7 +28,10 @@
 		}
 
 		cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
-		cursor.classList.toggle('cursor-active', !!event.target.closest('a, button'));
+		cursor.classList.toggle(
+			'cursor-active',
+			!!event.target.closest('a, button, .btn, .magnetic-btn, summary, [role="button"]')
+		);
 		cursor.hidden = false;
 	}
 
@@ -41,11 +44,14 @@
 
 <svelte:window
 	onpointermove={moveCursor}
+	onpointerover={(event) => {
+		// Scrolling can change the hovered link without moving the mouse.
+		if (!cursor.hidden) moveCursor(event);
+	}}
 	onpointerout={(event) => {
 		if (!event.relatedTarget) hideCursor();
 	}}
 	onpointercancel={hideCursor}
-	onscroll={hideCursor}
 	onkeydown={hideCursor}
 	onblur={hideCursor}
 />

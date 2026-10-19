@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <radialGradient id="space" cx=".54" cy=".52" r=".7">
+      <stop stop-color="#322671"/>
+      <stop offset="1" stop-color="#090e24"/>
+    </radialGradient>
+    <linearGradient id="wires">
+      <stop stop-color="#41ceff" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#58deff"/>
+      <stop offset=".8" stop-color="#d89aff"/>
+      <stop offset="1" stop-color="#dd90ff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.5" fill="#93b3ff" opacity=".3"/>
+    </pattern>
+    <filter id="light" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <g id="cx" stroke="#88eeff" stroke-width="5">
+      <circle r="8" fill="#88eeff"/>
+      <path d="M0 0v92"/>
+      <circle cy="74" r="19" fill="none"/>
+    </g>
+    <g id="swap" stroke="#ffc2ff" stroke-linecap="round" stroke-width="6">
+      <path d="M0 0v74M-13-13l26 26m0-26-26 26m0 48 26 26m0-26-26 26"/>
+    </g>
+    <g id="h">
+      <rect x="-24" y="-24" width="48" height="48" rx="7" stroke="#bfb3ff" stroke-width="3" fill="#7053e5"/>
+      <path d="M-9-12v24M9-12v24M-9 0H9" stroke="#fff" stroke-width="5"/>
+    </g>
+    <g id="circuit">
+      <path d="M0 134h800M0 208h800M0 282h800M0 356h800" stroke="url(#wires)" stroke-width="4"/>
+      <use href="#h" x="115" y="134"/>
+      <use href="#cx" x="210" y="134"/>
+      <use href="#swap" x="305" y="208"/>
+      <use href="#cx" x="400" y="282"/>
+      <use href="#swap" x="495" y="208"/>
+      <use href="#cx" transform="translate(590 208) scale(1 -1)"/>
+      <use href="#h" x="685" y="356"/>
+      <use href="#h" x="400" y="134"/>
+      <use href="#h" x="115" y="282"/>
+      <use href="#h" x="685" y="208"/>
+    </g>
+  </defs>
+  <rect width="800" height="450" fill="url(#space)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <use href="#circuit" filter="url(#light)" opacity=".8"/>
+  <use href="#circuit"/>
+</svg>

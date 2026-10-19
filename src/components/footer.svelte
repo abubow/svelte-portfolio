@@ -3,10 +3,27 @@
 	import TwitterIcon from './icons/twitter-icon.svelte';
 	import YouTubeIcon from './icons/youtube-icon.svelte';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { scrollY } from 'svelte/reactivity/window';
 	import { prefersReducedMotion } from 'svelte/motion';
 
-	let showScrollTop = $derived((scrollY.current ?? 0) > 300);
+	let introVisible = $state(false);
+	let showScrollTop = $derived(!introVisible && (scrollY.current ?? 0) > 300);
+
+	// On narrow screens the portrait sits below the text, past the usual scroll threshold.
+	$effect(() => {
+		if (page.route.id !== '/' || !('IntersectionObserver' in window)) return;
+		const intro = document.getElementById('introduction');
+		if (!intro) return;
+		const observer = new IntersectionObserver(([entry]) => {
+			introVisible = entry.isIntersecting;
+		});
+		observer.observe(intro);
+		return () => {
+			observer.disconnect();
+			introVisible = false;
+		};
+	});
 
 	function scrollToTop() {
 		window.scrollTo({ top: 0, behavior: prefersReducedMotion.current ? 'instant' : 'smooth' });

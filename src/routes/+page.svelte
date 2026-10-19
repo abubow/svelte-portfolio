@@ -3,24 +3,20 @@
 	import { onMount } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { trackPointer } from '#lib/pointer.js';
+	import GlitchTitle from '../components/glitch-title.svelte';
+	import Portrait from '../components/portrait.svelte';
 	import ProjectCard from '../components/project-card.svelte';
 	import ArticleCard from '../components/article-card.svelte';
 
 	/** @type {import('./$types').PageProps} */
 	let { data } = $props();
 
-	const roles = ['Creative Developer', 'Problem Solver', 'UX Enthusiast', 'Web Craftsman'];
-	const specialties = ['Developer', 'Designer', 'Creator', 'Problem Solver'];
-	let activeRole = $state(0);
-	let visibility = $state();
-
-	$effect(() => {
-		if (prefersReducedMotion.current || visibility !== 'visible') return;
-		const timer = setInterval(() => {
-			activeRole = (activeRole + 1) % roles.length;
-		}, 4000);
-		return () => clearInterval(timer);
-	});
+	const specialties = [
+		'Quantum Computing',
+		'Full-Stack Development',
+		'Machine Learning',
+		'Systems Programming'
+	];
 
 	// Start each off-screen entrance once, just before it reaches the viewport.
 	// Content is visible by default, including on deep links or with JS disabled.
@@ -43,22 +39,17 @@
 	});
 </script>
 
-<svelte:document bind:visibilityState={visibility} />
-
 <svelte:head>
-	<title>Syed Muhammad Abuzar Sherazi - Full Stack Developer</title>
+	<title>Syed Muhammad Abuzar Sherazi - Quantum Computing & Software Engineering</title>
 	<meta
 		name="description"
-		content="Experienced Full Stack Developer, Syed Mohammad Abuzar Sherazi, skilled in React, NextJs, Svelte, Typescript, GraphQL, NodeJs, GoLang, PHP, Gin, C++, tRPC, Express, Sass, Tailwindcss, and Django. Proficient in creating responsive UIs and efficient back-ends. Contact me today to bring your web development project to life."
-	/>
-	<meta
-		name="keywords"
-		content="Abuzar Sherazi, Full Stack Developer, React, NextJs, Svelte, Typescript, GraphQL, NodeJs, GoLang, PHP, Gin, C++, tRPC, Express, Sass, Tailwindcss, Django"
+		content="Syed Muhammad Abuzar is a full-stack developer studying Quantum Information at Sorbonne Université in Paris. Explore his work in web development, systems programming and quantum computing."
 	/>
 </svelte:head>
 
 <section
 	{@attach trackPointer}
+	id="introduction"
 	aria-label="Introduction"
 	class="parallax-container flex flex-col md:flex-row relative overflow-hidden"
 >
@@ -69,26 +60,19 @@
 				Portfolio & Creative Works
 			</span>
 			<h1
-				aria-label="Syed Muhammad Abuzar, Creative Developer"
+				aria-label="Syed Muhammad Abuzar, Quantum and Full-Stack Developer"
 				class="text-[clamp(1.875rem,9.5vw,2.25rem)] lg:text-5xl xl:text-6xl font-bold mb-4 leading-tight md:leading-none wrap-anywhere"
 			>
 				Syed Muhammad Abuzar<br />
-				<span aria-hidden="true" class="roles">
-					{#each roles as role, i (role)}
-						{@const [first, second] = role.split(' ')}
-						<span class="gradient-text" class:current={i === activeRole}>
-							{first} <span>{second}</span>
-						</span>
-					{/each}
-				</span>
+				<GlitchTitle />
 			</h1>
-			<p class="text-lg md:text-xl text-base-content/80 my-6 max-w-xl">
-				Building digital experiences with elegant design and powerful functionality. I create
-				websites and applications that merge creativity with technical precision.
+			<p class="text-lg md:text-xl text-pretty text-base-content/80 my-6 max-w-xl">
+				I’m a full-stack developer studying Quantum Information at Sorbonne Université in Paris.
+				I’ve built a philosophy chat app and a quantum circuit router in Rust.
 			</p>
 			<div class="flex flex-wrap gap-4 mt-6">
 				<a href={resolve('/contact')} class="magnetic-btn" {@attach trackPointer}>
-					<span class="btn btn-primary">Hire Me</span>
+					<span class="btn btn-primary">Contact Me</span>
 				</a>
 				<a href="#projects" class="magnetic-btn" {@attach trackPointer}>
 					<span class="btn btn-outline animated-underline">View Projects</span>
@@ -97,35 +81,19 @@
 		</div>
 	</div>
 
-	<!-- Right hero section with decorative elements -->
-	<div
-		class="w-full md:w-1/2 relative overflow-hidden max-md:aspect-square md:min-h-[calc(100svh-7rem)] flex items-center justify-center"
-	>
-		<div class="absolute inset-0 bg-base-300/30 z-0"></div>
-		<div aria-hidden="true" class="portrait-lights absolute inset-0">
-			<span class="absolute top-[4%] left-[10%] w-40 h-40 rounded-full bg-primary/20"></span>
-			<span class="absolute bottom-[5%] right-[8%] w-60 h-60 rounded-full bg-secondary/20"></span>
-			<span class="absolute top-[35%] right-[6%] w-20 h-20 rounded-full bg-accent/20"></span>
-		</div>
-		<div class="image-reveal absolute inset-0 z-0 flex items-center justify-center">
-			<img
-				src="https://media.graphassets.com/EAg3lhPPQNWIUHVOvEBE"
-				alt="Syed Muhammad Abuzar"
-				class="w-full h-auto max-h-full object-contain"
-			/>
-		</div>
+	<div class="w-full md:w-1/2 md:min-h-[calc(100svh-7rem)] flex items-center justify-center">
+		<Portrait />
 	</div>
 </section>
 
-<!-- Each half of the track has identical spacing, including its last separator. -->
+<!-- Both halves of the scrolling track have identical spacing. -->
 <div class="marquee py-6 bg-base-200 overflow-hidden">
 	<span class="sr-only">{specialties.join(', ')}</span>
 	<div class="marquee-track" aria-hidden="true">
 		{#each [0, 1] as copy (copy)}
 			<div class="marquee-group">
 				{#each [...specialties, ...specialties] as specialty, i (i)}
-					<span class="mx-4 text-xl font-bold">{specialty}</span>
-					<span class="mx-4">•</span>
+					<span class="mx-8 text-xl font-bold">{specialty}</span>
 				{/each}
 			</div>
 		{/each}
@@ -317,7 +285,7 @@
 				<span class="mt-2 font-medium">Tailwind</span>
 			</div>
 
-			<!-- GoLang -->
+			<!-- Go -->
 			<div class="flex flex-col items-center group">
 				<div
 					class="w-16 h-16 flex items-center justify-center bg-base-100 rounded-xl shadow-md transition-all duration-300 group-hover:shadow-lg motion-safe:group-hover:scale-110"
@@ -341,7 +309,7 @@
 						</g>
 					</svg>
 				</div>
-				<span class="mt-2 font-medium">GoLang</span>
+				<span class="mt-2 font-medium">Go</span>
 			</div>
 		</div>
 
@@ -352,25 +320,27 @@
 </section>
 
 <!-- Blog Articles -->
-<section class="py-16 bg-base-200">
-	<div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="reveal-text mb-12">
-			<h2 class="text-3xl md:text-4xl font-bold">Latest Articles</h2>
-		</div>
+{#if data.posts.length}
+	<section class="py-16 bg-base-200">
+		<div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="reveal-text mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold">Latest Articles</h2>
+			</div>
 
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
-			{#each data.posts as post (post.slug)}
-				<div class="spotlight">
-					<ArticleCard {post} />
-				</div>
-			{/each}
-		</div>
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+				{#each data.posts as post (post.slug)}
+					<div class="spotlight">
+						<ArticleCard {post} />
+					</div>
+				{/each}
+			</div>
 
-		<div class="text-center mt-8">
-			<a href={resolve('/posts')} class="btn btn-outline btn-primary">All Articles</a>
+			<div class="text-center mt-8">
+				<a href={resolve('/posts')} class="btn btn-outline btn-primary">All Articles</a>
+			</div>
 		</div>
-	</div>
-</section>
+	</section>
+{/if}
 
 <!-- Call to action -->
 <section class="py-24 bg-base-200 relative overflow-hidden">
@@ -383,14 +353,13 @@
 	<div class="w-full max-w-3xl mx-auto text-center relative z-10">
 		<div class="text-center stagger-children">
 			<span class="text-sm uppercase tracking-widest text-primary font-bold mb-2 block">
-				Let's Work Together
+				Say Hello
 			</span>
 			<h2 class="text-3xl md:text-5xl font-bold mb-6">
-				<span class="glitch">Got a project in mind?</span>
+				<span class="glitch">What are you building?</span>
 			</h2>
 			<p class="text-lg md:text-xl text-base-content/80 my-6 max-w-2xl mx-auto">
-				I'm always open to discussing new projects, creative ideas or opportunities to be part of
-				your vision. Let's create something amazing together.
+				Tell me about a problem you’re working through, or ask me about one of my projects.
 			</p>
 			<a href={resolve('/contact')} class="magnetic-btn mt-6" {@attach trackPointer}>
 				<span class="btn btn-primary btn-lg">Get In Touch</span>

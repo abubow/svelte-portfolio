@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <radialGradient id="space" cx=".58" cy=".5" r=".64">
+      <stop stop-color="#592453"/>
+      <stop offset="1" stop-color="#170e2a"/>
+    </radialGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="skewY(-10)">
+      <path d="M0 0h50v50H0z" stroke="#ffbadb" stroke-width=".7" fill="none" opacity=".18"/>
+      <circle cx="1" cy="1" r="2" fill="#ffb5ce" opacity=".48"/>
+    </pattern>
+    <linearGradient id="body" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff" stop-opacity=".4"/>
+      <stop offset=".48" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2a0a5b" stop-opacity=".5"/>
+    </linearGradient>
+    <filter id="light" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <g id="tensor">
+      <path d="M0 30v90" stroke="#ffced5" stroke-width="5"/>
+      <circle cy="120" r="7" stroke="#ffced5" fill="#321431" stroke-width="3"/>
+      <path d="M-38-38l22-18h76v76L38 38h-76z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-38-38l22-18h76L38-38Z" fill="#fff" opacity=".55"/>
+      <path d="M38-38l22-18v76L38 38Z" fill="#310548" opacity=".5"/>
+      <path d="M-38-38h76v76h-76Z" fill="url(#body)" stroke="#ffcfde" stroke-width="2.5"/>
+    </g>
+    <g id="chain">
+      <path d="M100 0H700" stroke="#ffcfde" stroke-width="6"/>
+      <use href="#tensor" x="100" color="#9b55e3"/>
+      <use href="#tensor" x="245" color="#d353ab"/>
+      <use href="#tensor" x="390" color="#ff865b"/>
+      <use href="#tensor" x="535" color="#ffab51"/>
+      <use href="#tensor" x="680" color="#c556bd"/>
+    </g>
+  </defs>
+  <rect width="800" height="450" fill="url(#space)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <g transform="translate(0 296) skewY(-10)">
+    <rect x="319" y="-84" width="307" height="153" rx="20" fill="#ff9e65" fill-opacity=".08" stroke="#ffb681" stroke-width="2" stroke-dasharray="8 8"/>
+    <use href="#chain" filter="url(#light)" opacity=".68"/>
+    <use href="#chain"/>
+  </g>
+</svg>

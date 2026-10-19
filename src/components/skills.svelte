@@ -1,17 +1,25 @@
 <script>
 	// Organize skills into rows (without categories)
 	const skillRows = [
-		['Python', 'Golang', 'Rust', 'JavaScript', 'TypeScript', 'C#', 'C++', 'C', 'Java'],
-		['React', 'Svelte', 'NextJS', 'SvelteKit', 'HTML', 'CSS', 'Tailwind', 'Styled Components'],
-		['NodeJS', 'FastAPI', 'Django', 'Gin', 'Warp', 'Rocket.rs', 'Diesel.rs', 'Echo (Go)'],
+		[
+			'Qiskit',
+			'Quantum Circuits',
+			'Circuit Routing',
+			'Quantum Algorithms',
+			'Error Correction',
+			'CUDA'
+		],
+		['Python', 'Go', 'Rust', 'JavaScript', 'TypeScript', 'C#', 'C++', 'C', 'Java'],
+		['React', 'Svelte', 'Next.js', 'SvelteKit', 'HTML', 'CSS', 'Tailwind', 'Styled Components'],
+		['Node.js', 'FastAPI', 'Django', 'Gin', 'Warp', 'Rocket.rs', 'Diesel.rs', 'Echo (Go)'],
 		['AI', 'NumPy', 'TensorFlow', 'PyTorch', 'Computer Vision', 'YOLO', 'Generative AI'],
 		['DevOps', 'Docker', 'Kubernetes', 'AWS', 'Lambda', 'Systems Design'],
-		['Postgres', 'MongoDB', 'Redis', 'ElasticSearch', 'Neo4j', 'Kafka', 'SQL'],
+		['Postgres', 'MongoDB', 'Redis', 'Elasticsearch', 'Neo4j', 'Kafka', 'SQL'],
 		['WebDev', 'GraphQL', 'gRPC', 'Unity', 'Godot', 'Arduino']
 	];
 
 	// Animation durations for each row (varying for natural feel)
-	const durations = [30000, 25000, 40000, 35000, 28000, 32000, 38000];
+	const durations = [33000, 30000, 25000, 40000, 35000, 28000, 32000, 38000];
 
 	let inView = $state(true);
 	let visibility = $state();

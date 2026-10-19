@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="624" viewBox="0 0 624 624" fill="none">
+  <title>Qubit states, interference and entanglement</title>
+  <defs>
+    <linearGradient id="wire" x2="1" y2="0">
+      <stop stop-color="#48faff"/>
+      <stop offset=".5" stop-color="#ae99ff"/>
+      <stop offset="1" stop-color="#ff74e5"/>
+    </linearGradient>
+    <radialGradient id="sky">
+      <stop stop-color="#192969"/>
+      <stop offset="1" stop-color="#03091d"/>
+    </radialGradient>
+    <radialGradient id="glass" cx=".28" cy=".2" r=".9">
+      <stop stop-color="#309ac5" stop-opacity=".5"/>
+      <stop offset=".6" stop-color="#09164c" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#060b25" stop-opacity=".93"/>
+    </radialGradient>
+    <linearGradient id="ink">
+      <stop stop-color="#081644" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#0e3366"/>
+      <stop offset=".68" stop-color="#4f2c87"/>
+      <stop offset="1" stop-color="#140847" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="#7193ff" opacity=".22"/>
+      <circle r="1.6" fill="#82e6fc" opacity=".65"/>
+    </pattern>
+
+    <!-- Paths use the native 624px coordinates of the photograph. The person stays transparent. -->
+    <path id="skyline" d="M0 0H624V624L592 493 581 425Q577 404 561 399L415 352 391 321
+      Q412 298 416 254Q428 246 435 205Q437 191 429 198
+      Q440 110 423 82Q392 24 338 23Q298 16 257 41Q202 66 206 138L215 184
+      Q199 176 208 209L219 244Q222 297 248 325L231 350 96 381Q78 385 70 410L0 624Z"/>
+    <clipPath id="outside"><use href="#skyline"/></clipPath>
+    <clipPath id="jacket">
+      <path d="M24 547L70 410Q78 385 96 381L231 350 244 330 208 472 176 624H0Z
+        M395 323L417 353 561 399Q577 404 581 425L624 624H358L397 477Z"/>
+    </clipPath>
+
+    <!-- Basis kets and gates are paths so even a 64px crop is independent of installed fonts. -->
+    <g id="ket" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+      <path d="M-15-14V14M10-14 17 0 10 14"/>
+    </g>
+    <g id="zero">
+      <use href="#ket"/>
+      <ellipse cx="-2" rx="6" ry="9.5" stroke="currentColor" stroke-width="3"/>
+    </g>
+    <g id="one">
+      <use href="#ket"/>
+      <path d="M-8-5-2-10V10M-8 10H4" stroke="currentColor" stroke-width="3"/>
+    </g>
+    <g id="h">
+      <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#302b86" stroke="#bca7ff" stroke-width="2.5"/>
+      <path d="M-7-10V10M7-10V10M-7 0H7" stroke="white" stroke-width="3.5"/>
+    </g>
+    <g id="cx" stroke="#5bfbff" stroke-width="3">
+      <path d="M0 0V52"/>
+      <circle r="5" fill="#5bfbff"/>
+      <circle cy="40" r="12"/>
+    </g>
+    <g id="bell" color="#e1fcff">
+      <use href="#zero" transform="scale(.78)"/>
+      <use href="#zero" transform="translate(0 40) scale(.78)"/>
+      <path d="M16 0H97M16 40H97" stroke="url(#wire)" stroke-width="2.7"/>
+      <use href="#h" transform="translate(38 0) scale(.84)"/>
+      <use href="#cx" x="74"/>
+    </g>
+    <g id="swap" stroke="currentColor" stroke-width="3">
+      <path d="M0 0V40M-8-8 8 8M8-8-8 8M-8 32 8 48M8 32-8 48"/>
+    </g>
+    <g id="route">
+      <path d="M0 0H145M0 40H145M0 80H145" stroke="url(#wire)" stroke-width="2.7"/>
+      <use href="#h" x="26"/>
+      <use href="#swap" x="69" y="40" color="#ff90ee"/>
+      <use href="#cx" x="108"/>
+    </g>
+
+    <!-- Bloch sphere. Dashed arcs are on the far hemisphere. -->
+    <g id="sphere" stroke-linecap="round" stroke-linejoin="round">
+      <circle r="37" fill="url(#glass)" stroke="#57ebff" stroke-width="2"/>
+      <path d="M-37 0a37 12 0 0 0 74 0M0-37a15 37 0 0 1 0 74" stroke="#80eeff" stroke-width="1.7"/>
+      <path d="M-37 0a37 12 0 0 1 74 0M0-37a15 37 0 0 0 0 74" stroke="#bca0ff" stroke-dasharray="3 4" stroke-width="1.7"/>
+      <path d="M0-46V46M-47 0H47M-29-30 29 30" stroke="#bed7ff" stroke-width="1.4" opacity=".8"/>
+      <circle r="3" fill="white"/>
+      <path d="M0 0 24-28M14-26 24-28 23-18" stroke="#ff78dc" stroke-width="4"/>
+    </g>
+    <path id="signal" d="M-100 0C-72 0-70 2-65 2S-57-4-52-4-44 10-39 10-31-18-26-18-18 25-13 25-5-29 0-29 8 25 13 25 21-18 26-18 34 10 39 10 47-4 52-4 60 2 65 2 73 0 100 0"/>
+    <g id="packet" stroke="url(#wire)" stroke-linecap="round">
+      <path d="M-100 0H100M-95 0C-32 0-33-30 0-30S32 0 95 0" stroke-dasharray="3 4" opacity=".8"/>
+      <use href="#signal" stroke-width="3.2"/>
+      <use href="#signal" transform="scale(1 -1)" opacity=".6" stroke-width="1.8"/>
+    </g>
+    <g id="fringes" stroke="#6bdeff" stroke-width="1.4">
+      <circle r="8"/><circle r="17"/><circle r="26"/><circle r="35"/><circle r="44"/>
+      <circle r="53"/><circle r="62"/><circle r="71"/><circle r="80"/><circle r="89"/>
+      <circle r="98"/><circle r="107"/><circle r="116"/><circle r="125"/><circle r="134"/>
+    </g>
+    <g id="waves" opacity=".25">
+      <use href="#fringes" y="-35"/>
+      <use href="#fringes" y="35"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#outside)">
+    <rect width="624" height="624" fill="url(#sky)"/>
+    <rect width="624" height="624" fill="url(#grid)"/>
+    <use href="#waves" x="4" y="209"/>
+    <use href="#waves" x="620" y="331"/>
+    <g color="white">
+      <use href="#sphere" x="130" y="177"/>
+      <use href="#zero" x="130" y="116" transform="rotate(-8 130 116)"/>
+      <use href="#one" x="130" y="238" transform="rotate(-8 130 238)"/>
+      <use href="#bell" transform="translate(465 166) rotate(7) scale(.86)"/>
+      <use href="#route" transform="translate(31 286) rotate(-7)"/>
+      <use href="#sphere" x="504" y="302" transform="rotate(180 504 302)"/>
+      <use href="#zero" x="504" y="241"/>
+      <use href="#one" x="504" y="363"/>
+    </g>
+    <g opacity=".85">
+      <use href="#packet" transform="translate(451 92) rotate(17) scale(.75)"/>
+      <use href="#packet" transform="translate(210 63) rotate(-25) scale(.67)"/>
+    </g>
+  </g>
+
+  <!-- Hair, skin, frames and beard retain their original texture and contours. -->
+  <g transform="translate(312 86) rotate(-19)" stroke="url(#ink)">
+    <use href="#signal" stroke-width="3.6"/>
+    <use href="#signal" transform="scale(1 -1)" stroke-width="2"/>
+    <use href="#signal" transform="translate(-4 0) scale(1 .73)" opacity=".65"/>
+    <use href="#signal" transform="translate(4 0) scale(1 -.73)" opacity=".65"/>
+  </g>
+  <g transform="rotate(2.7 315 199)">
+    <path d="M233 182Q237 170 269 172Q303 172 306 186Q307 215 292 221Q267 232 245 222Q231 214 233 182Z
+      M333 184Q336 170 373 171Q409 170 405 188L401 210Q397 227 371 227Q344 227 339 214Z" fill="url(#glass)" stroke="#68f4ff" stroke-width="2"/>
+    <use href="#zero" color="#95ffff" transform="translate(270 199) scale(1.25)"/>
+    <use href="#one" color="#ffadf4" transform="translate(369 199) scale(1.25)"/>
+    <path d="M294 199H302C309 199 309 182 316 182S324 213 331 213 339 199 346 199" stroke="url(#wire)" stroke-width="2.6"/>
+  </g>
+  <g transform="translate(315 321)">
+    <path d="M-78-14L-64-7H-53L-43 3H-30M30 3H43L53-7H64L78-14" stroke="url(#ink)" stroke-width="2"/>
+    <circle cx="-30" cy="3" r="3" fill="#222c66"/>
+    <circle cx="30" cy="3" r="3" fill="#472678"/>
+    <path d="M-21-19V19M15-19 24 0 15 19M-13-10Q-13 8-2 8T9-10M-2-16V17" stroke="#091539" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+
+  <g clip-path="url(#jacket)">
+    <rect width="624" height="624" fill="#030728" opacity=".57"/>
+    <rect width="624" height="624" fill="url(#grid)"/>
+    <path d="M232 351 155 400 184 413 136 440 201 610M409 350 475 406 448 419 486 444 378 621" stroke="#a398ff" stroke-width="2" opacity=".45"/>
+    <use href="#bell" transform="translate(113 432) rotate(-11) scale(.86)"/>
+    <use href="#route" transform="translate(403 405) rotate(12)"/>
+    <use href="#packet" transform="translate(157 516) rotate(-15) scale(.74)"/>
+    <use href="#packet" transform="translate(448 548) rotate(17) scale(.72)"/>
+  </g>
+  <g transform="translate(316 434) rotate(2.5)">
+    <path d="M-14 17V190M14 17V190M-14 78H14M14 69V87" stroke="#06245c" stroke-width="2.7"/>
+    <circle cx="-14" cy="78" r="4.5" fill="#06245c"/>
+    <circle cx="14" cy="78" r="9" stroke="#06245c" stroke-width="2.7"/>
+    <use href="#h" transform="translate(-14 40) scale(.73)"/>
+    <use href="#swap" transform="translate(14 130) rotate(90) scale(.7)" color="#122465"/>
+    <use href="#sphere" transform="scale(.49)"/>
+  </g>
+</svg>

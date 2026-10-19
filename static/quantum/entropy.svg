@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <radialGradient id="space" cx=".56" cy=".56" r=".63">
+      <stop stop-color="#0e4459"/>
+      <stop offset="1" stop-color="#061626"/>
+    </radialGradient>
+    <linearGradient id="distribution" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#d1ffeb"/>
+      <stop offset=".45" stop-color="#34ebcf"/>
+      <stop offset="1" stop-color="#1389db" stop-opacity=".36"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0h40" stroke="#83e9fc" opacity=".16" fill="none"/>
+      <circle r="2" fill="#97ffff" opacity=".3"/>
+    </pattern>
+    <filter id="light" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <path id="bars" stroke="url(#distribution)" stroke-width="23" d="M80 360v-16m32 16v-24m32 24v-56m32 56v-75m32 75v-139m32 139v-167m32 167v-150m32 150v-104m32 104v-72m32 72v-38m32 38v-65m32 65v-97m32 97v-145m32 145v-227m32 227v-254m32 254v-217m32 217v-182m32 182v-97m32 97v-71m32 71v-34m32 34v-15"/>
+    <path id="curve" d="M40 355C170 355 159 175 240 175S310 304 378 304C463 304 447 100 531 100S601 355 760 355" fill="none" stroke="#cffdfd" stroke-width="3.5"/>
+  </defs>
+  <rect width="800" height="450" fill="url(#space)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <use href="#bars" filter="url(#light)" opacity=".65"/>
+  <use href="#bars"/>
+  <use href="#curve" filter="url(#light)"/>
+  <use href="#curve" stroke-dasharray="6 7"/>
+  <path d="M40 360h720" stroke="#7eeaff" stroke-width="2"/>
+  <g fill="#c6fffa" stroke="#4bddce" stroke-width="3">
+    <circle cx="240" cy="175" r="7"/>
+    <circle cx="378" cy="304" r="7"/>
+    <circle cx="531" cy="100" r="7"/>
+  </g>
+</svg>

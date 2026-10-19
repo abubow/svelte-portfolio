@@ -51,10 +51,10 @@
 </script>
 
 <svelte:head>
-	<title>Contact - Abuzar Sherazi</title>
+	<title>Contact - Syed Muhammad Abuzar</title>
 	<meta
 		name="description"
-		content="Get in touch with Abuzar Sherazi. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision."
+		content="Get in touch with Syed Muhammad Abuzar by email, LinkedIn or the contact form."
 	/>
 </svelte:head>
 
@@ -70,8 +70,8 @@
 				class="mt-6 text-lg max-w-2xl mx-auto text-base-content/80"
 				in:flyIn={{ y: 20, duration: 600, delay: 200 }}
 			>
-				I'm always open to discussing new projects, creative ideas or opportunities to be part of
-				your vision.
+				Ask me about something I built, tell me about your own project or just say hello. I’d love
+				to hear from you.
 			</p>
 		</div>
 
@@ -176,7 +176,7 @@
 								type="text"
 								id="subject"
 								name="subject"
-								placeholder="How can I help you?"
+								placeholder="What’s on your mind?"
 								class="input h-12 w-full"
 								required
 							/>
@@ -188,7 +188,7 @@
 								id="message"
 								name="message"
 								class="textarea h-32 w-full"
-								placeholder="Tell me about your project or inquiry..."
+								placeholder="Hi Abuzar, I wanted to ask…"
 								required></textarea>
 						</div>
 
@@ -249,31 +249,6 @@
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
-										d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-									/>
-								</svg>
-							</div>
-							<div>
-								<h3 class="font-medium mb-1">Phone</h3>
-								<a href="tel:+923216505893" class="text-primary hover:underline">
-									+92 321 6505893
-								</a>
-							</div>
-						</li>
-
-						<li class="flex items-start space-x-4">
-							<div class="bg-primary/10 p-3 rounded-full">
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									class="h-6 w-6 text-primary"
-									fill="none"
-									viewBox="0 0 24 24"
-									stroke="currentColor"
-								>
-									<path
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										stroke-width="2"
 										d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
 									/>
 									<path
@@ -286,7 +261,7 @@
 							</div>
 							<div>
 								<h3 class="font-medium mb-1">Location</h3>
-								<p class="text-base-content/80">Lahore, Pakistan</p>
+								<p class="text-base-content/80">Sceaux, Île-de-France, France</p>
 							</div>
 						</li>
 					</ul>
@@ -339,10 +314,10 @@
 					class="mt-10 bg-base-200 p-6 rounded-lg"
 					in:flyIn={{ y: 30, duration: 600, delay: 600 }}
 				>
-					<h3 class="text-xl font-bold mb-4">Available for freelance work</h3>
+					<h3 class="text-xl font-bold mb-4">A conversation starter</h3>
 					<p class="text-base-content/80">
-						I'm currently accepting new projects and would love to hear about yours. Let's build
-						something amazing together!
+						I built Übe, a chat app for debating philosophy. If you have a favourite thought
+						experiment, send it my way.
 					</p>
 				</div>
 			</div>

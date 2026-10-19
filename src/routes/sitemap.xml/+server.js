@@ -1,5 +1,6 @@
 import { client } from '#lib/graphQl.js';
 import { siteOrigin } from '#lib/server/links.js';
+import { withQuantumProjects } from '#lib/server/projects.js';
 import { escapeXml, xmlResponse } from '#lib/server/xml.js';
 
 export async function GET() {
@@ -18,7 +19,7 @@ export async function GET() {
 		'/about',
 		'/contact',
 		...posts.map(({ slug }) => `/posts/${encodeURIComponent(slug)}`),
-		...projects.map(({ slug }) => `/projects/${encodeURIComponent(slug)}`)
+		...withQuantumProjects(projects).map(({ slug }) => `/projects/${encodeURIComponent(slug)}`)
 	];
 
 	return xmlResponse(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

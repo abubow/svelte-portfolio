@@ -11,11 +11,11 @@
 	<title>Projects | Abuzar Sherazi Portfolio</title>
 	<meta
 		name="description"
-		content="Browse my portfolio of full stack development projects utilizing React, NextJS, Svelte, TypeScript, and more."
+		content="Explore my quantum computing and full-stack projects, from routing circuits in Rust and Qiskit to building web applications with Django and React."
 	/>
 	<meta
 		name="keywords"
-		content="Portfolio, Projects, Web Development, Full Stack, React, NextJS, Svelte, Abuzar Sherazi"
+		content="Portfolio, Projects, Quantum Computing, Qiskit, Rust, Web Development, Full Stack, React, Next.js, Svelte, Abuzar Sherazi"
 	/>
 </svelte:head>
 
@@ -25,8 +25,7 @@
 		<h1 class="text-4xl md:text-5xl font-bold mb-4">My Projects</h1>
 		<div class="w-20 h-1 bg-primary mx-auto mb-6 rounded-full"></div>
 		<p class="text-lg max-w-2xl mx-auto opacity-80">
-			Explore my portfolio of web development projects showcasing my skills and experience with
-			various technologies.
+			From quantum circuit routing to philosophy chat rooms, here’s what I’ve been building.
 		</p>
 	</div>
 
@@ -43,10 +42,9 @@
 
 	<!-- CTA Section -->
 	<div class="mt-20 text-center bg-base-200 rounded-xl p-8">
-		<h2 class="text-2xl font-bold mb-4">Looking for a skilled developer?</h2>
+		<h2 class="text-2xl font-bold mb-4">Curious how it works?</h2>
 		<p class="mb-6 max-w-2xl mx-auto">
-			I'm available for freelance work and open to new opportunities. Let's discuss how I can help
-			with your next project.
+			If you’re tackling a similar problem, I’m happy to compare notes.
 		</p>
 		<a href={resolve('/contact')} class="btn btn-primary">Contact Me</a>
 	</div>

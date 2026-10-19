@@ -1,9 +1,6 @@
 export const authorsQuery = `
 	query GetAuthors {
 		authors(first: 1) {
-			name
-			intro
-			bio
 			picture {
 				url
 				width

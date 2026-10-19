@@ -39,6 +39,7 @@
 }
 
 html {
+	--cursor-radius: 2rem;
 	scroll-padding-top: 5rem;
 }
 
@@ -104,12 +105,12 @@ body {
 	}
 }
 
-/* Keep cursor coordinates independent of document layout and scrolling. */
+/* Move the overlay as a unit and scale only the disc, so its center stays on the pointer. */
 .custom-cursor {
 	position: fixed;
 	inset: 0 auto auto 0;
-	width: 2rem;
-	height: 2rem;
+	width: calc(2 * var(--cursor-radius));
+	height: calc(2 * var(--cursor-radius));
 	pointer-events: none;
 	z-index: 9999;
 	mix-blend-mode: difference;
@@ -120,12 +121,11 @@ body {
 	display: block;
 	width: 100%;
 	height: 100%;
-	background-color: rgb(255 255 255 / 10%);
-	border: 1px solid white;
+	background-color: white;
 	border-radius: 50%;
 	transition:
-		scale 180ms ease,
-		opacity 180ms ease;
+		scale 200ms ease,
+		opacity 200ms ease;
 }
 
 .cursor-active::before {
@@ -133,7 +133,7 @@ body {
 	opacity: 0.8;
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
 	.custom-cursor {
 		display: none;
 	}
@@ -169,7 +169,8 @@ body {
 		animation: reveal-title 450ms ease-out;
 	}
 
-	.image-reveal.entering img {
+	/* Keep the portrait and its orbit mask aligned during the entrance. */
+	.image-reveal.entering {
 		animation: reveal-photo 650ms ease-out;
 	}
 }
@@ -195,38 +196,7 @@ body {
 @keyframes reveal-photo {
 	from {
 		opacity: 0;
-		scale: 1.04;
-	}
-}
-
-/* All phrases occupy the same grid cell. Long words keep the same line breaks
-   as the role changes, including while the previous phrase fades out. */
-.roles {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	container-type: inline-size;
-}
-
-.gradient-text {
-	@apply bg-clip-text text-transparent bg-linear-to-r from-primary to-secondary;
-	grid-area: 1 / 1;
-	padding-bottom: 0.18em;
-	margin-bottom: -0.18em;
-	opacity: 0;
-	pointer-events: none;
-	user-select: none;
-	transition: opacity 120ms ease-out;
-}
-
-.gradient-text.current {
-	opacity: 1;
-	user-select: auto;
-	transition: opacity 240ms ease-in 120ms;
-}
-
-@container (inline-size < 9.75em) {
-	.roles .gradient-text > span {
-		display: block;
+		scale: 0.96;
 	}
 }
 
@@ -242,9 +212,6 @@ body {
 
 .portrait-lights > span:nth-child(2) {
 	--depth: -18px;
-}
-.portrait-lights > span:nth-child(3) {
-	--depth: 22px;
 }
 
 .magnetic-btn {
@@ -362,8 +329,7 @@ body {
 	}
 
 	.marquee-group + .marquee-group,
-	.marquee-group > :nth-child(even),
-	.marquee-group > :nth-child(n + 9) {
+	.marquee-group > :nth-child(n + 5) {
 		display: none;
 	}
 }

@@ -1,6 +1,6 @@
 # Svelte portfolio
 
-This portfolio uses SvelteKit, Tailwind CSS and daisyUI. It reads the published projects, articles and author profile from Hygraph at request time. Local development uses the same public content as the deployed site.
+This portfolio uses SvelteKit, Tailwind CSS and daisyUI. The profile and quantum projects live in the repository. The web project archive and blog use the same public Hygraph content locally and in production.
 
 ## Local development
 
@@ -31,5 +31,6 @@ Use `pnpm format` to apply the project's formatting. The production build uses t
 
 - `src/lib/graphQl.js` and `src/lib/graphQlQueries.js` contain the public CMS endpoint and queries.
 - `src/lib/server/markdown.js` converts Markdown to sanitized HTML before the content reaches the browser.
-- `src/lib/contact.js` supplies the email address on the contact page and replaces the sample link in older author bios.
+- `src/lib/server/projects.js` combines the three quantum projects with the existing Hygraph projects. The compiler figures come from the [routing benchmark](https://gitlab.com/smainc/quantum-compiler/-/blob/main/docs/benchmark-report.md).
+- `src/lib/contact.js` supplies the shared contact email.
 - `/rss.xml` and `/sitemap.xml` use the published site URL from Hygraph.

@@ -123,11 +123,8 @@
 
 	<!-- CTA Section -->
 	<section class="bg-base-200 rounded-xl p-8 text-center mb-12">
-		<h2 class="text-2xl font-bold mb-4">Interested in working together?</h2>
-		<p class="mb-6 max-w-2xl mx-auto">
-			I'm always open to discussing new projects and opportunities. Let's create something amazing
-			together.
-		</p>
+		<h2 class="text-2xl font-bold mb-4">Curious about this project?</h2>
+		<p class="mb-6 max-w-2xl mx-auto">I’m happy to discuss how I built it and what I’d try next.</p>
 		<div class="flex flex-wrap justify-center gap-4">
 			<a href={resolve('/contact')} class="btn btn-primary">Get in Touch</a>
 			<a href={resolve('/projects')} class="btn btn-outline">View More Projects</a>

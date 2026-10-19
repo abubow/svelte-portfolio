@@ -1,10 +1,6 @@
-import { client } from '#lib/graphQl.js';
-import { projectsBasicQuery } from '#lib/graphQlQueries.js';
+import { loadProjects } from '#lib/server/projects.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load() {
-	const { projects } = await client.request(projectsBasicQuery);
-	return {
-		projects
-	};
+	return { projects: await loadProjects() };
 }
